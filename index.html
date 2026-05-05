@@ -1,0 +1,941 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speedcab Tour &amp; Travels — Your Journey, Our Passion</title>
+  <meta name="description" content="Speedcab Tour & Travels, Bhopal — curated tour packages, customized itineraries and trusted travel experiences across India." />
+
+  <!-- Google Fonts: Playfair Display (headings) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#FFF6F0',
+              100: '#FCE9DC',
+              200: '#F8C9AA',
+              300: '#F2A579',
+              400: '#EE8348',
+              500: '#E8622A', // primary
+              600: '#C84E1B',
+              700: '#9C3D14',
+              800: '#6F2B0E',
+            },
+            sand: {
+              50:  '#FBF7F1',
+              100: '#F5EEE2',
+              200: '#EADFC9',
+            },
+            ink: {
+              900: '#1F1B17',
+              800: '#2A241F',
+              700: '#3B342D',
+              600: '#5C5249',
+              500: '#7A6F64',
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 6px 24px -8px rgba(31, 27, 23, 0.12)',
+            'cardHover': '0 18px 40px -10px rgba(232, 98, 42, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', system-ui, sans-serif; color: #2A241F; background: #FBF7F1; }
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    /* Hero — real Himalayan photo with dark warm overlay */
+    .hero-bg {
+      background:
+        linear-gradient(135deg, rgba(31,27,23,0.72) 0%, rgba(74,42,20,0.55) 45%, rgba(140,63,24,0.45) 100%),
+        url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1920&q=70') center/cover no-repeat,
+        #2A241F;
+    }
+    .hero-grain::before {
+      content:""; position:absolute; inset:0; pointer-events:none; opacity:.10;
+      background-image: radial-gradient(rgba(255,255,255,.5) 1px, transparent 1px);
+      background-size: 3px 3px;
+      mix-blend-mode: overlay;
+    }
+
+    /* Photo destination cards — real Unsplash imagery + warm fallback gradient */
+    .photo-card { background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+    .grad-manali     { background-color:#5B7CA8; background-image: url('https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=900&q=70'); }
+    .grad-goa        { background-color:#1E6F6F; background-image: url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=70'); }
+    .grad-kerala     { background-color:#1F4A2E; background-image: url('https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=70'); }
+    .grad-rajasthan  { background-color:#7A2E10; background-image: url('https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=900&q=70'); }
+    .grad-ladakh     { background-color:#2C3E60; background-image: url('https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=70'); }
+    .grad-shimla     { background-color:#3D5142; background-image: url('https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=900&q=70'); }
+
+    .grad-bhopal     { background-color:#3B5C7A; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Deewali_New_market.jpg?width=900'); }
+    .grad-indore     { background-color:#7C3A1A; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Indore_Rajwada01.jpg?width=900'); }
+    .grad-pachmarhi  { background-color:#2F5A3A; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg?width=900'); }
+    .grad-ujjain     { background-color:#7A2A38; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Mahakaleshwar_Temple,_Ujjain.jpg?width=900'); }
+    .grad-omkareshwar{ background-color:#4A3B7C; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Omkareswar_Jyotirlinga.jpg?width=900'); }
+    .grad-maheshwar  { background-color:#5C4A1F; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Maheshwar_fort.JPG?width=900'); }
+    .grad-khajuraho  { background-color:#6A2A1A; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/1_Khajuraho.jpg?width=900'); }
+    .grad-jabalpur   { background-color:#2C5A5A; background-image: url('https://commons.wikimedia.org/wiki/Special:FilePath/Bhedaghat_Jbp.jpg?width=900'); }
+
+    /* Apply background-size cover to all photo gradient classes */
+    [class*="grad-"] { background-size: cover; background-position: center; background-repeat: no-repeat; }
+
+    /* Card hover lift */
+    .pkg-card { transition: transform .35s ease, box-shadow .35s ease; }
+    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px -10px rgba(232,98,42,0.28); }
+
+    /* Toast slide */
+    @keyframes toastIn {
+      from { transform: translateY(20px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+    .toast-in { animation: toastIn .35s ease forwards; }
+
+    /* Hide scrollbar on horizontal destination row */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+    /* Mobile menu */
+    .mobile-menu { transition: max-height .35s ease, opacity .25s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    .mobile-menu.open { max-height: 480px; opacity: 1; }
+
+    /* Form error */
+    .field-error { border-color: #DC2626 !important; }
+    .error-text { color: #DC2626; font-size: 12px; margin-top: 4px; display: none; }
+    .error-text.show { display: block; }
+
+    /* Back to top */
+    #backToTop { opacity: 0; pointer-events: none; transform: translateY(8px); transition: all .3s ease; }
+    #backToTop.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* Section divider */
+    .deco-line {
+      width: 56px; height: 3px; background: #E8622A; border-radius: 999px; display: inline-block;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ============== NAVBAR ============== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <nav class="flex items-center justify-between py-4">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5" data-testid="brand-logo">
+          <span class="w-10 h-10 rounded-xl bg-brand-500 text-white grid place-items-center font-display font-bold text-xl shadow-md">S</span>
+          <span class="leading-tight">
+            <span class="block font-display font-bold text-[18px] nav-title text-white">Speedcab</span>
+            <span class="block text-[10px] tracking-[0.18em] uppercase nav-sub text-white/80">Tour &amp; Travels</span>
+          </span>
+        </a>
+
+        <!-- Desktop nav -->
+        <ul class="hidden lg:flex items-center gap-8 font-medium text-[15px] nav-links">
+          <li><a href="#home" class="hover:text-brand-500 transition" data-testid="nav-home">Home</a></li>
+          <li><a href="#packages" class="hover:text-brand-500 transition" data-testid="nav-packages">Packages</a></li>
+          <li><a href="#destinations" class="hover:text-brand-500 transition" data-testid="nav-destinations">Destinations</a></li>
+          <li><a href="#about" class="hover:text-brand-500 transition" data-testid="nav-about">About</a></li>
+          <li><a href="#contact" class="hover:text-brand-500 transition" data-testid="nav-contact">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-3">
+          <a href="#enquiry" class="hidden sm:inline-flex items-center gap-2 bg-brand-500 hover:bg-brand-600 text-white font-medium px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition" data-testid="book-now-btn">
+            Book Now
+            <span aria-hidden="true">→</span>
+          </a>
+          <!-- Hamburger -->
+          <button id="hamburger" aria-label="Open menu" class="lg:hidden w-10 h-10 grid place-items-center rounded-lg hover:bg-white/10 transition" data-testid="hamburger-btn">
+            <span class="block w-5 h-[2px] bg-current relative before:content-[''] before:absolute before:-top-2 before:left-0 before:w-5 before:h-[2px] before:bg-current after:content-[''] after:absolute after:top-2 after:left-0 after:w-5 after:h-[2px] after:bg-current"></span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="mobile-menu lg:hidden bg-white rounded-2xl shadow-card mb-4">
+        <ul class="flex flex-col p-4 gap-1 font-medium text-ink-800">
+          <li><a href="#home" class="block px-3 py-3 rounded-lg hover:bg-sand-50" data-testid="m-nav-home">Home</a></li>
+          <li><a href="#packages" class="block px-3 py-3 rounded-lg hover:bg-sand-50" data-testid="m-nav-packages">Packages</a></li>
+          <li><a href="#destinations" class="block px-3 py-3 rounded-lg hover:bg-sand-50" data-testid="m-nav-destinations">Destinations</a></li>
+          <li><a href="#about" class="block px-3 py-3 rounded-lg hover:bg-sand-50" data-testid="m-nav-about">About</a></li>
+          <li><a href="#contact" class="block px-3 py-3 rounded-lg hover:bg-sand-50" data-testid="m-nav-contact">Contact</a></li>
+          <li class="pt-2"><a href="#enquiry" class="block text-center bg-brand-500 text-white px-4 py-3 rounded-full" data-testid="m-book-now-btn">Book Now</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== HERO ============== -->
+  <section id="home" class="hero-bg hero-grain relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-ink-900/60"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 w-full">
+      <div class="max-w-3xl text-white">
+        <p class="reveal inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur px-4 py-1.5 rounded-full text-xs uppercase tracking-[0.2em]">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+          Bhopal · Madhya Pradesh
+        </p>
+        <h1 class="reveal mt-6 font-display font-bold text-5xl sm:text-6xl lg:text-7xl leading-[1.05]">
+          Your Journey, <span class="text-brand-400">Our Passion.</span>
+        </h1>
+        <p class="reveal mt-6 text-lg sm:text-xl text-white/85 max-w-2xl">
+          Curated tour packages, custom itineraries and trusted travel across India — from the Himalayas to the backwaters, designed by Bhopal's most loved travel team.
+        </p>
+
+        <!-- Search / Enquiry bar -->
+        <form id="quickSearch" class="reveal mt-9 bg-white/95 backdrop-blur rounded-2xl shadow-2xl p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-ink-800" data-testid="hero-search-form">
+          <label class="flex flex-col gap-1 px-3 py-2 rounded-xl hover:bg-sand-50 transition">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-ink-500">Where to?</span>
+            <input type="text" name="where" placeholder="e.g. Manali" class="bg-transparent outline-none text-[15px] placeholder:text-ink-500" data-testid="hero-where" />
+          </label>
+          <label class="flex flex-col gap-1 px-3 py-2 rounded-xl hover:bg-sand-50 transition">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-ink-500">Travel Date</span>
+            <input type="date" name="date" class="bg-transparent outline-none text-[15px]" data-testid="hero-date" />
+          </label>
+          <label class="flex flex-col gap-1 px-3 py-2 rounded-xl hover:bg-sand-50 transition">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-ink-500">No. of People</span>
+            <input type="number" min="1" name="people" placeholder="2" class="bg-transparent outline-none text-[15px] placeholder:text-ink-500" data-testid="hero-people" />
+          </label>
+          <label class="flex flex-col gap-1 px-3 py-2 rounded-xl hover:bg-sand-50 transition">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-ink-500">Trip Type</span>
+            <select name="type" class="bg-transparent outline-none text-[15px]" data-testid="hero-type">
+              <option value="">Select</option>
+              <option>Honeymoon</option>
+              <option>Family</option>
+              <option>Group</option>
+              <option>Corporate</option>
+              <option>Religious</option>
+            </select>
+          </label>
+          <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white font-medium px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2" data-testid="hero-explore-btn">
+            Explore Packages
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="reveal mt-8 flex flex-wrap items-center gap-6 text-sm text-white/80">
+          <div class="flex items-center gap-2"><span class="text-brand-400">★★★★★</span> 4.9/5 from 2,300+ travellers</div>
+          <div class="hidden sm:block w-px h-5 bg-white/20"></div>
+          <div>Trusted since 2009</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== STATS BAR ============== -->
+  <section class="bg-white border-y border-sand-200">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <div class="font-display font-bold text-4xl md:text-5xl text-brand-500"><span class="counter" data-target="500" data-testid="stat-tours">0</span>+</div>
+        <p class="mt-2 text-ink-600 text-sm uppercase tracking-wider">Tours Completed</p>
+      </div>
+      <div>
+        <div class="font-display font-bold text-4xl md:text-5xl text-brand-500"><span class="counter" data-target="10000" data-testid="stat-customers">0</span>+</div>
+        <p class="mt-2 text-ink-600 text-sm uppercase tracking-wider">Happy Customers</p>
+      </div>
+      <div>
+        <div class="font-display font-bold text-4xl md:text-5xl text-brand-500"><span class="counter" data-target="15" data-testid="stat-years">0</span>+</div>
+        <p class="mt-2 text-ink-600 text-sm uppercase tracking-wider">Years Experience</p>
+      </div>
+      <div>
+        <div class="font-display font-bold text-4xl md:text-5xl text-brand-500"><span class="counter" data-target="50" data-testid="stat-destinations">0</span>+</div>
+        <p class="mt-2 text-ink-600 text-sm uppercase tracking-wider">Destinations</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== OUR FLEET / DAILY RENTALS ============== -->
+  <section id="fleet" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="deco-line"></span>
+        <h2 class="reveal mt-4 font-display font-bold text-4xl sm:text-5xl text-ink-900">Our Fleet</h2>
+        <p class="reveal mt-4 text-ink-600 text-base">Daily rentals with transparent per-km pricing, AC comfort, and verified drivers — pick the right ride for your journey.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+        <!-- Hatchback -->
+        <article class="reveal group bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-card hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-10px_rgba(232,98,42,.22)] transition-all duration-300" data-testid="fleet-hatchback">
+          <div class="relative h-48 overflow-hidden" style="background: linear-gradient(135deg,#e2eff9,#c8dff5); background-image:url('https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=700&q=75'); background-size:cover; background-position:center">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wide">₹10 / km</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-ink-900">Hatchback</h3>
+            <p class="mt-1.5 text-sm text-ink-600">Swift · WagonR · Alto — ideal for city rides &amp; short trips up to 4 passengers.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">AC</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">4 Seats</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">Music System</span>
+            </div>
+            <a href="#enquiry" class="mt-5 block text-center bg-sand-50 hover:bg-brand-500 hover:text-white text-brand-500 border border-brand-200 font-medium text-sm py-2.5 rounded-xl transition" data-testid="fleet-book-hatchback">Book Now →</a>
+          </div>
+        </article>
+
+        <!-- Sedan -->
+        <article class="reveal group bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-card hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-10px_rgba(232,98,42,.22)] transition-all duration-300" data-testid="fleet-sedan">
+          <div class="relative h-48 overflow-hidden" style="background:#d0e8f5; background-image:url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=700&q=75'); background-size:cover; background-position:center">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wide">₹12 / km</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-ink-900">Sedan</h3>
+            <p class="mt-1.5 text-sm text-ink-600">Dzire · Amaze · Xcent — perfect for outstation, airport &amp; 4-passenger comfort.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">AC</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">4 Seats</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">Large Boot</span>
+            </div>
+            <a href="#enquiry" class="mt-5 block text-center bg-sand-50 hover:bg-brand-500 hover:text-white text-brand-500 border border-brand-200 font-medium text-sm py-2.5 rounded-xl transition" data-testid="fleet-book-sedan">Book Now →</a>
+          </div>
+        </article>
+
+        <!-- SUV -->
+        <article class="reveal group bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-card hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-10px_rgba(232,98,42,.22)] transition-all duration-300" data-testid="fleet-suv">
+          <div class="relative h-48 overflow-hidden" style="background:#c9dde8; background-image:url('https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=700&q=75'); background-size:cover; background-position:center">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wide">₹16 / km</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-ink-900">SUV</h3>
+            <p class="mt-1.5 text-sm text-ink-600">Ertiga · XL6 · Innova — hill stations &amp; long tours with up to 6 passengers.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">AC</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">6 Seats</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">4WD Option</span>
+            </div>
+            <a href="#enquiry" class="mt-5 block text-center bg-sand-50 hover:bg-brand-500 hover:text-white text-brand-500 border border-brand-200 font-medium text-sm py-2.5 rounded-xl transition" data-testid="fleet-book-suv">Book Now →</a>
+          </div>
+        </article>
+
+        <!-- Innova Crysta -->
+        <article class="reveal group bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-card hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-10px_rgba(232,98,42,.22)] transition-all duration-300" data-testid="fleet-crysta">
+          <div class="relative h-48 overflow-hidden" style="background:#d5cfe8; background-image:url('https://images.unsplash.com/photo-1612825173281-9a193378527e?w=700&q=75'); background-size:cover; background-position:center">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wide">₹18 / km</span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="bg-ink-900 text-white text-xs font-bold px-3 py-1 rounded-full">Popular</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-ink-900">Innova Crysta</h3>
+            <p class="mt-1.5 text-sm text-ink-600">Premium MPV · 7 passengers · favourite for family tours &amp; religious yatra.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">AC</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">7 Seats</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">Charging Points</span>
+            </div>
+            <a href="#enquiry" class="mt-5 block text-center bg-sand-50 hover:bg-brand-500 hover:text-white text-brand-500 border border-brand-200 font-medium text-sm py-2.5 rounded-xl transition" data-testid="fleet-book-crysta">Book Now →</a>
+          </div>
+        </article>
+
+        <!-- Tempo Traveller -->
+        <article class="reveal group bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-card hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-10px_rgba(232,98,42,.22)] transition-all duration-300" data-testid="fleet-tempo">
+          <div class="relative h-48 overflow-hidden" style="background:#c9d9e8; background-image:url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=700&q=75'); background-size:cover; background-position:center">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wide">₹22 / km</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-ink-900">Tempo Traveller</h3>
+            <p class="mt-1.5 text-sm text-ink-600">12–14 seater · best for group tours, pilgrimages &amp; corporate outings.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">AC</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">12–14 Seats</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">Luggage Rack</span>
+            </div>
+            <a href="#enquiry" class="mt-5 block text-center bg-sand-50 hover:bg-brand-500 hover:text-white text-brand-500 border border-brand-200 font-medium text-sm py-2.5 rounded-xl transition" data-testid="fleet-book-tempo">Book Now →</a>
+          </div>
+        </article>
+
+        <!-- Luxury Car -->
+        <article class="reveal group bg-ink-900 rounded-2xl overflow-hidden border border-ink-800 shadow-card hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-8px_rgba(31,27,23,.5)] transition-all duration-300" data-testid="fleet-luxury">
+          <div class="relative h-48 overflow-hidden" style="background:#2a241f; background-image:url('https://images.unsplash.com/photo-1563720223185-11003d516935?w=700&q=75'); background-size:cover; background-position:center">
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-full tracking-wide">₹28 / km</span>
+            </div>
+            <div class="absolute top-4 right-4">
+              <span class="bg-white/10 border border-white/20 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur">Premium</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-xl text-white">Luxury Car</h3>
+            <p class="mt-1.5 text-sm text-white/70">Camry · Fortuner · BMW — corporate travel &amp; premium airport transfers.</p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-white/10 text-white/80 border border-white/15 px-2.5 py-1 rounded-full">AC</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-white/10 text-white/80 border border-white/15 px-2.5 py-1 rounded-full">4–5 Seats</span>
+              <span class="text-[11px] font-medium uppercase tracking-wider bg-white/10 text-white/80 border border-white/15 px-2.5 py-1 rounded-full">Premium Interior</span>
+            </div>
+            <a href="#enquiry" class="mt-5 block text-center bg-brand-500 hover:bg-brand-400 text-white font-medium text-sm py-2.5 rounded-xl transition" data-testid="fleet-book-luxury">Book Now →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== POPULAR PACKAGES ============== -->
+  <section id="packages" class="py-20 sm:py-24 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="deco-line"></span>
+        <h2 class="reveal mt-4 font-display font-bold text-4xl sm:text-5xl text-ink-900">Popular Packages</h2>
+        <p class="reveal mt-4 text-ink-600 text-base">Handpicked itineraries loved by our travellers — every package is fully customizable.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7" id="packagesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== WHY CHOOSE US ============== -->
+  <section class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="deco-line"></span>
+        <h2 class="reveal mt-4 font-display font-bold text-4xl sm:text-5xl text-ink-900">Why Choose Us</h2>
+        <p class="reveal mt-4 text-ink-600">Real people, real care. Here's what sets Speedcab apart.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card -->
+        <div class="reveal p-7 rounded-2xl bg-sand-50 border border-sand-200 hover:bg-white hover:shadow-card transition" data-testid="why-247">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 grid place-items-center text-xl">⏱</div>
+          <h3 class="mt-5 font-display font-semibold text-xl text-ink-900">24/7 Support</h3>
+          <p class="mt-2 text-ink-600 text-sm leading-relaxed">Real humans on call any time of day, anywhere in India.</p>
+        </div>
+        <div class="reveal p-7 rounded-2xl bg-sand-50 border border-sand-200 hover:bg-white hover:shadow-card transition" data-testid="why-price">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 grid place-items-center text-xl">₹</div>
+          <h3 class="mt-5 font-display font-semibold text-xl text-ink-900">Best Price Guarantee</h3>
+          <p class="mt-2 text-ink-600 text-sm leading-relaxed">Find a lower price elsewhere — we'll match it, no questions asked.</p>
+        </div>
+        <div class="reveal p-7 rounded-2xl bg-sand-50 border border-sand-200 hover:bg-white hover:shadow-card transition" data-testid="why-custom">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 grid place-items-center text-xl">✦</div>
+          <h3 class="mt-5 font-display font-semibold text-xl text-ink-900">Customized Itineraries</h3>
+          <p class="mt-2 text-ink-600 text-sm leading-relaxed">Every trip planned around your pace, budget &amp; interests.</p>
+        </div>
+        <div class="reveal p-7 rounded-2xl bg-sand-50 border border-sand-200 hover:bg-white hover:shadow-card transition" data-testid="why-guides">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 grid place-items-center text-xl">◎</div>
+          <h3 class="mt-5 font-display font-semibold text-xl text-ink-900">Expert Local Guides</h3>
+          <p class="mt-2 text-ink-600 text-sm leading-relaxed">Verified local guides who know the hidden gems by heart.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== POPULAR DESTINATIONS ============== -->
+  <section id="destinations" class="py-20 sm:py-24 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-end justify-between gap-6 flex-wrap">
+        <div class="max-w-2xl">
+          <span class="deco-line"></span>
+          <h2 class="reveal mt-4 font-display font-bold text-4xl sm:text-5xl text-ink-900">Popular Destinations</h2>
+          <p class="reveal mt-4 text-ink-600">Madhya Pradesh's most beloved getaways — curated by locals.</p>
+        </div>
+        <div class="hidden sm:flex gap-2">
+          <button id="destPrev" class="w-10 h-10 rounded-full border border-sand-200 bg-white hover:bg-brand-50 transition" aria-label="Scroll left">←</button>
+          <button id="destNext" class="w-10 h-10 rounded-full border border-sand-200 bg-white hover:bg-brand-50 transition" aria-label="Scroll right">→</button>
+        </div>
+      </div>
+
+      <div id="destRow" class="no-scrollbar mt-10 flex gap-5 overflow-x-auto pb-4 snap-x">
+        <!-- pills injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== TESTIMONIALS ============== -->
+  <section class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="deco-line"></span>
+        <h2 class="reveal mt-4 font-display font-bold text-4xl sm:text-5xl text-ink-900">What Travellers Say</h2>
+        <p class="reveal mt-4 text-ink-600">Honest words from people who travelled with us.</p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="reveal p-7 rounded-2xl border border-sand-200 bg-sand-50/40 hover:shadow-card transition" data-testid="testimonial-1">
+          <div class="text-brand-500 text-lg">★★★★★</div>
+          <p class="mt-4 text-ink-800 leading-relaxed">"Our Manali honeymoon was beyond perfect. Every detail was thought of — from the cab driver to the hotel view."</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-brand-500 text-white grid place-items-center font-display font-bold">A</div>
+            <div>
+              <div class="font-medium text-ink-900">Aakash &amp; Riya</div>
+              <div class="text-xs text-ink-500">Bhopal</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal p-7 rounded-2xl border border-sand-200 bg-sand-50/40 hover:shadow-card transition" data-testid="testimonial-2">
+          <div class="text-brand-500 text-lg">★★★★★</div>
+          <p class="mt-4 text-ink-800 leading-relaxed">"Took my parents on a Kerala trip — Speedcab handled everything end-to-end. They felt so taken care of."</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-brand-500 text-white grid place-items-center font-display font-bold">S</div>
+            <div>
+              <div class="font-medium text-ink-900">Sneha Patel</div>
+              <div class="text-xs text-ink-500">Indore</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal p-7 rounded-2xl border border-sand-200 bg-sand-50/40 hover:shadow-card transition" data-testid="testimonial-3">
+          <div class="text-brand-500 text-lg">★★★★★</div>
+          <p class="mt-4 text-ink-800 leading-relaxed">"Group trip to Ladakh with 14 friends — flawless coordination, great pricing, and unforgettable memories."</p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-11 h-11 rounded-full bg-brand-500 text-white grid place-items-center font-display font-bold">R</div>
+            <div>
+              <div class="font-medium text-ink-900">Rohit Sharma</div>
+              <div class="text-xs text-ink-500">Jabalpur</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ENQUIRY FORM ============== -->
+  <section id="enquiry" class="py-20 sm:py-24 bg-ink-900 text-white relative overflow-hidden">
+    <div class="absolute -top-32 -right-24 w-[420px] h-[420px] rounded-full bg-brand-500/20 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-24 w-[420px] h-[420px] rounded-full bg-brand-700/30 blur-3xl"></div>
+
+    <div class="relative max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl">
+        <span class="deco-line"></span>
+        <h2 class="reveal mt-4 font-display font-bold text-4xl sm:text-5xl">Plan Your Dream Trip</h2>
+        <p class="reveal mt-4 text-white/75">Tell us a bit about your trip — we'll craft a personalized itinerary and call you within 24 hours.</p>
+      </div>
+
+      <form id="enquiryForm" novalidate class="reveal mt-10 grid grid-cols-1 md:grid-cols-2 gap-5 bg-white/5 backdrop-blur border border-white/10 rounded-3xl p-6 sm:p-8" data-testid="enquiry-form">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Full Name *</label>
+          <input name="fullName" type="text" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400 placeholder:text-white/40" placeholder="Your name" data-testid="enq-name" />
+          <div class="error-text" data-error-for="fullName">Please enter your name</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Mobile Number *</label>
+          <input name="mobile" type="tel" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400 placeholder:text-white/40" placeholder="+91 ..." data-testid="enq-mobile" />
+          <div class="error-text" data-error-for="mobile">Enter a valid 10-digit mobile</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Email *</label>
+          <input name="email" type="email" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400 placeholder:text-white/40" placeholder="you@example.com" data-testid="enq-email" />
+          <div class="error-text" data-error-for="email">Enter a valid email</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Destination *</label>
+          <input name="destination" type="text" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400 placeholder:text-white/40" placeholder="e.g. Kerala" data-testid="enq-destination" />
+          <div class="error-text" data-error-for="destination">Please enter a destination</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Travel Date *</label>
+          <input name="travelDate" type="date" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400" data-testid="enq-date" />
+          <div class="error-text" data-error-for="travelDate">Please pick a date</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">No. of Travellers *</label>
+          <input name="travellers" type="number" min="1" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400 placeholder:text-white/40" placeholder="2" data-testid="enq-travellers" />
+          <div class="error-text" data-error-for="travellers">Add number of travellers</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Trip Type *</label>
+          <select name="tripType" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400" data-testid="enq-trip-type">
+            <option value="" class="text-ink-900">Select trip type</option>
+            <option class="text-ink-900">Honeymoon</option>
+            <option class="text-ink-900">Family</option>
+            <option class="text-ink-900">Group</option>
+            <option class="text-ink-900">Corporate</option>
+            <option class="text-ink-900">Religious</option>
+          </select>
+          <div class="error-text" data-error-for="tripType">Choose a trip type</div>
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Budget Range *</label>
+          <select name="budget" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400" data-testid="enq-budget">
+            <option value="" class="text-ink-900">Select budget</option>
+            <option class="text-ink-900">Under ₹10k</option>
+            <option class="text-ink-900">₹10k–₹25k</option>
+            <option class="text-ink-900">₹25k–₹50k</option>
+            <option class="text-ink-900">₹50k+</option>
+          </select>
+          <div class="error-text" data-error-for="budget">Choose a budget range</div>
+        </div>
+
+        <div class="md:col-span-2">
+          <label class="block text-xs uppercase tracking-wider text-white/70 mb-2">Special Requirements</label>
+          <textarea name="notes" rows="4" class="w-full bg-white/10 border border-white/15 rounded-xl px-4 py-3 outline-none focus:border-brand-400 placeholder:text-white/40 resize-none" placeholder="Any preferences, dietary needs, accessibility, etc." data-testid="enq-notes"></textarea>
+        </div>
+
+        <div class="md:col-span-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
+          <p class="text-xs text-white/60">By submitting, you agree to be contacted by Speedcab Tour &amp; Travels.</p>
+          <button type="submit" class="bg-brand-500 hover:bg-brand-600 text-white font-medium px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition flex items-center gap-2" data-testid="enq-submit">
+            Send Enquiry <span>→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============== ABOUT ============== -->
+  <section id="about" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal">
+        <span class="deco-line"></span>
+        <h2 class="mt-4 font-display font-bold text-4xl sm:text-5xl text-ink-900">A boutique travel team, born in Bhopal.</h2>
+        <p class="mt-5 text-ink-600 leading-relaxed">
+          Founded in <strong class="text-ink-900">2009</strong>, Speedcab Tour &amp; Travels began as a single cab and a big dream — to make Indian travel feel personal again. Today, we serve thousands of families, couples, and groups every year with carefully crafted journeys across India.
+        </p>
+        <p class="mt-4 text-ink-600 leading-relaxed">
+          Our mission is simple: <em class="text-brand-600 not-italic font-medium">make every trip memorable, transparent, and stress-free</em>. From hidden temple towns of Madhya Pradesh to the snowy passes of Ladakh, we plan every detail so you only carry memories home.
+        </p>
+
+        <div class="mt-8 grid grid-cols-3 gap-4 max-w-md">
+          <div class="text-center">
+            <div class="font-display font-bold text-2xl text-brand-500">2009</div>
+            <div class="text-xs text-ink-500 mt-1 uppercase tracking-wider">Founded</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display font-bold text-2xl text-brand-500">25+</div>
+            <div class="text-xs text-ink-500 mt-1 uppercase tracking-wider">Team Members</div>
+          </div>
+          <div class="text-center">
+            <div class="font-display font-bold text-2xl text-brand-500">4.9★</div>
+            <div class="text-xs text-ink-500 mt-1 uppercase tracking-wider">Avg Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal relative">
+        <!-- Team photo placeholder -->
+        <div class="aspect-[4/5] rounded-3xl grad-rajasthan shadow-card relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-ink-900/60 via-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 text-white">
+            <div class="text-xs uppercase tracking-[0.25em] text-white/80">The Speedcab Team</div>
+            <div class="font-display font-semibold text-2xl mt-1">Local hearts. Global standards.</div>
+          </div>
+        </div>
+        <div class="hidden sm:block absolute -top-6 -right-6 w-32 h-32 rounded-2xl grad-kerala shadow-lg"></div>
+        <div class="hidden sm:block absolute -bottom-6 -left-6 w-40 h-28 rounded-2xl grad-ladakh shadow-lg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer id="contact" class="bg-ink-900 text-white/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-xl bg-brand-500 text-white grid place-items-center font-display font-bold text-xl">S</span>
+          <span class="leading-tight">
+            <span class="block font-display font-bold text-white text-[18px]">Speedcab</span>
+            <span class="block text-[10px] tracking-[0.18em] uppercase text-white/60">Tour &amp; Travels</span>
+          </span>
+        </div>
+        <p class="mt-5 text-sm text-white/60 leading-relaxed">Your Journey, Our Passion. Trusted travel partner from Bhopal, serving travellers across India since 2009.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="#" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover:bg-brand-500 transition" aria-label="Facebook" data-testid="social-fb">f</a>
+          <a href="#" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover:bg-brand-500 transition" aria-label="Instagram" data-testid="social-ig">◎</a>
+          <a href="#" class="w-10 h-10 grid place-items-center rounded-full bg-white/5 hover:bg-brand-500 transition" aria-label="WhatsApp" data-testid="social-wa">✆</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-white font-display font-semibold text-lg">Quick Links</h4>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><a href="#home" class="hover:text-brand-400 transition">Home</a></li>
+          <li><a href="#packages" class="hover:text-brand-400 transition">Packages</a></li>
+          <li><a href="#destinations" class="hover:text-brand-400 transition">Destinations</a></li>
+          <li><a href="#about" class="hover:text-brand-400 transition">About Us</a></li>
+          <li><a href="#enquiry" class="hover:text-brand-400 transition">Enquire Now</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-display font-semibold text-lg">Our Services</h4>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li>Honeymoon Packages</li>
+          <li>Family Tours</li>
+          <li>Group &amp; Corporate Trips</li>
+          <li>Religious Tours</li>
+          <li>Customized Itineraries</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-display font-semibold text-lg">Contact Info</h4>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li class="flex items-start gap-3"><span class="text-brand-400 mt-0.5">✆</span><span><a href="tel:+919876543210" class="hover:text-brand-400 transition" data-testid="footer-phone">+91 98765 43210</a></span></li>
+          <li class="flex items-start gap-3"><span class="text-brand-400 mt-0.5">✉</span><span><a href="/cdn-cgi/l/email-protection#127b7c747d52616277777671737066607364777e613c717d7f" class="hover:text-brand-400 transition" data-testid="footer-email"><span class="__cf_email__" data-cfemail="d7beb9b1b897a4a7b2b2b3b4b6b5a3a5b6a1b2bba4f9b4b8ba">[email&#160;protected]</span></a></span></li>
+          <li class="flex items-start gap-3"><span class="text-brand-400 mt-0.5">⌂</span><span data-testid="footer-address">12, New Market Road, MP Nagar, Bhopal, Madhya Pradesh – 462011</span></li>
+          <li class="flex items-start gap-3"><span class="text-brand-400 mt-0.5">⌬</span><span>WhatsApp: <a href="https://wa.me/919876543210" class="hover:text-brand-400 transition">+91 98765 43210</a></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+        <div>© <span id="year"></span> Speedcab Tour &amp; Travels. All rights reserved.</div>
+        <div>Crafted with care in Bhopal · MP</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <!-- Back to top (moved to left so WhatsApp button has room) -->
+  <button id="backToTop" class="fixed bottom-6 left-6 w-12 h-12 rounded-full bg-brand-500 text-white shadow-lg hover:bg-brand-600 z-40" aria-label="Back to top" data-testid="back-to-top">↑</button>
+
+  <!-- WhatsApp floating button -->
+  <a id="waBtn"
+     href="https://wa.me/919876543210?text=Let's%20book%20speedcab"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Chat on WhatsApp"
+     title="Chat on WhatsApp"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 group"
+     data-testid="whatsapp-fab">
+    <!-- Pill label that appears on hover -->
+    <span class="hidden sm:block max-w-0 overflow-hidden group-hover:max-w-[180px] transition-all duration-300 whitespace-nowrap bg-[#25D366] text-white text-sm font-medium px-4 py-2.5 rounded-l-full shadow-lg">Let's book speedcab</span>
+    <!-- Circle icon -->
+    <span class="w-14 h-14 rounded-full bg-[#25D366] flex items-center justify-center shadow-[0_4px_24px_rgba(37,211,102,.55)] hover:shadow-[0_6px_32px_rgba(37,211,102,.75)] transition-all duration-300 hover:scale-110">
+      <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7">
+        <path d="M16 2.667C8.637 2.667 2.667 8.637 2.667 16c0 2.358.635 4.666 1.84 6.693L2.667 29.333l6.808-1.787A13.285 13.285 0 0 0 16 29.333C23.363 29.333 29.333 23.363 29.333 16S23.363 2.667 16 2.667zm0 2.4c5.924 0 10.933 5.006 10.933 10.933 0 5.928-5.009 10.933-10.933 10.933a10.9 10.9 0 0 1-5.6-1.547l-.397-.238-4.042 1.06 1.08-3.934-.262-.41A10.888 10.888 0 0 1 5.067 16C5.067 10.073 10.073 5.067 16 5.067zm-3 5.6c-.22 0-.576.082-.879.41-.302.328-1.152 1.126-1.152 2.747s1.18 3.19 1.345 3.41c.165.22 2.303 3.67 5.668 5.002 2.803 1.105 3.37.884 3.977.829.606-.055 1.955-.8 2.231-1.571.275-.77.275-1.43.192-1.57-.082-.138-.302-.22-.632-.385-.33-.165-1.955-.964-2.257-1.074-.303-.11-.523-.165-.744.165-.22.33-.853 1.074-1.046 1.294-.192.22-.385.248-.715.083-.33-.165-1.393-.513-2.655-1.638-.981-.876-1.643-1.959-1.836-2.289-.192-.33-.02-.508.145-.672.148-.147.33-.385.495-.577.165-.193.22-.33.33-.55.11-.22.055-.413-.027-.578-.083-.165-.728-1.8-1.01-2.46-.247-.59-.505-.507-.715-.517l-.61-.01z"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- Toast container -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="toast-in bg-ink-900 text-white px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3 border border-white/10">
+      <span class="w-8 h-8 grid place-items-center rounded-full bg-brand-500 text-white">✓</span>
+      <span id="toastMsg" class="text-sm">Thank you! We'll call you within 24 hours.</span>
+    </div>
+  </div>
+
+  <!-- ============== SCRIPTS ============== -->
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // ----- Year -----
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ----- Packages data -----
+    const packages = [
+      { name:'Manali',    duration:'5 Days · 4 Nights', price:'12,499',  grad:'grad-manali',    tags:['Snow Activities','Solang Valley','Hadimba Temple'] },
+      { name:'Goa',       duration:'4 Days · 3 Nights', price:'9,999',   grad:'grad-goa',       tags:['Beach Stay','Water Sports','North + South Goa'] },
+      { name:'Kerala',    duration:'6 Days · 5 Nights', price:'17,999',  grad:'grad-kerala',    tags:['Houseboat','Munnar Hills','Spice Gardens'] },
+      { name:'Rajasthan', duration:'7 Days · 6 Nights', price:'19,499',  grad:'grad-rajasthan', tags:['Forts & Palaces','Desert Camp','Camel Ride'] },
+      { name:'Ladakh',    duration:'8 Days · 7 Nights', price:'27,999',  grad:'grad-ladakh',    tags:['Pangong Lake','Nubra Valley','Khardung La'] },
+      { name:'Shimla',    duration:'4 Days · 3 Nights', price:'10,499',  grad:'grad-shimla',    tags:['Mall Road','Kufri','Toy Train'] },
+    ];
+
+    const grid = document.getElementById('packagesGrid');
+    grid.innerHTML = packages.map((p,i) => `
+      <article class="pkg-card reveal bg-white rounded-2xl overflow-hidden border border-sand-200 shadow-card" data-testid="pkg-card-${p.name.toLowerCase()}">
+        <div class="relative h-52 ${p.grad}">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+          <div class="absolute top-4 left-4 bg-white/95 text-ink-900 text-xs font-medium px-3 py-1 rounded-full">${p.duration}</div>
+          <div class="absolute bottom-4 left-4 right-4 text-white">
+            <h3 class="font-display font-bold text-2xl">${p.name}</h3>
+          </div>
+        </div>
+        <div class="p-6">
+          <div class="flex flex-wrap gap-2">
+            ${p.tags.map(t => `<span class="text-[11px] font-medium uppercase tracking-wider bg-sand-50 text-ink-700 border border-sand-200 px-2.5 py-1 rounded-full">${t}</span>`).join('')}
+          </div>
+          <div class="mt-5 flex items-end justify-between">
+            <div>
+              <div class="text-xs text-ink-500">Starting from</div>
+              <div class="font-display font-bold text-2xl text-ink-900">₹${p.price}<span class="text-sm text-ink-500 font-sans font-normal">/person</span></div>
+            </div>
+            <a href="#enquiry" class="text-brand-500 font-medium text-sm hover:underline" data-testid="pkg-view-${p.name.toLowerCase()}">View Details →</a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    // ----- Destinations -----
+    const destinations = [
+      { name:'Bhopal',      grad:'grad-bhopal',      tag:'City of Lakes' },
+      { name:'Indore',      grad:'grad-indore',      tag:'Heart of MP' },
+      { name:'Pachmarhi',   grad:'grad-pachmarhi',   tag:'Queen of Satpura' },
+      { name:'Ujjain',      grad:'grad-ujjain',      tag:'Mahakal Land' },
+      { name:'Omkareshwar', grad:'grad-omkareshwar', tag:'Sacred Island' },
+      { name:'Maheshwar',   grad:'grad-maheshwar',   tag:'Riverside Town' },
+      { name:'Khajuraho',   grad:'grad-khajuraho',   tag:'UNESCO Heritage' },
+      { name:'Jabalpur',    grad:'grad-jabalpur',    tag:'Marble Rocks' },
+    ];
+    const destRow = document.getElementById('destRow');
+    destRow.innerHTML = destinations.map(d => `
+      <a href="#enquiry" class="snap-start shrink-0 w-[260px] sm:w-[300px] rounded-2xl overflow-hidden relative h-72 ${d.grad} group reveal" data-testid="dest-${d.name.toLowerCase()}">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/80 via-ink-900/10 to-transparent"></div>
+        <div class="absolute inset-0 flex flex-col justify-end p-6 text-white">
+          <div class="text-[11px] uppercase tracking-[0.22em] text-white/80">${d.tag}</div>
+          <div class="mt-1 font-display font-bold text-3xl">${d.name}</div>
+          <div class="mt-3 text-sm flex items-center gap-2 opacity-0 group-hover:opacity-100 transition">Plan a trip <span>→</span></div>
+        </div>
+      </a>
+    `).join('');
+
+    // Scroll buttons
+    document.getElementById('destPrev').addEventListener('click', () => destRow.scrollBy({left:-340, behavior:'smooth'}));
+    document.getElementById('destNext').addEventListener('click', () => destRow.scrollBy({left: 340, behavior:'smooth'}));
+
+    // ----- Navbar scroll -----
+    const navbar = document.getElementById('navbar');
+    const navTitle = document.querySelector('.nav-title');
+    const navSub = document.querySelector('.nav-sub');
+    const navLinks = document.querySelector('.nav-links');
+    const hamburgerBtn = document.getElementById('hamburger');
+
+    function applyNavStyle(scrolled) {
+      if (scrolled) {
+        navbar.classList.add('bg-white','shadow-card');
+        navTitle.classList.remove('text-white'); navTitle.classList.add('text-ink-900');
+        navSub.classList.remove('text-white/80'); navSub.classList.add('text-ink-500');
+        if (navLinks) { navLinks.classList.remove('text-white'); navLinks.classList.add('text-ink-800'); }
+        hamburgerBtn.classList.remove('text-white'); hamburgerBtn.classList.add('text-ink-900');
+      } else {
+        navbar.classList.remove('bg-white','shadow-card');
+        navTitle.classList.add('text-white'); navTitle.classList.remove('text-ink-900');
+        navSub.classList.add('text-white/80'); navSub.classList.remove('text-ink-500');
+        if (navLinks) { navLinks.classList.add('text-white'); navLinks.classList.remove('text-ink-800'); }
+        hamburgerBtn.classList.add('text-white'); hamburgerBtn.classList.remove('text-ink-900');
+      }
+    }
+    applyNavStyle(false);
+
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      applyNavStyle(y > 40);
+      if (y > 300) backToTop.classList.add('show'); else backToTop.classList.remove('show');
+    });
+    backToTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+    // ----- Mobile menu -----
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburgerBtn.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // ----- Reveal on scroll -----
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    // ----- Counter animation -----
+    const counters = document.querySelectorAll('.counter');
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const duration = 1600;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const value = Math.floor(eased * target);
+          el.textContent = value.toLocaleString('en-IN');
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target.toLocaleString('en-IN');
+        }
+        requestAnimationFrame(tick);
+        counterObs.unobserve(el);
+      });
+    }, { threshold: 0.4 });
+    counters.forEach(c => counterObs.observe(c));
+
+    // ----- Quick search submit -> jump to enquiry, prefill -----
+    document.getElementById('quickSearch').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const data = Object.fromEntries(fd.entries());
+      // Prefill enquiry form
+      if (data.where)  document.querySelector('[name="destination"]').value = data.where;
+      if (data.date)   document.querySelector('[name="travelDate"]').value  = data.date;
+      if (data.people) document.querySelector('[name="travellers"]').value  = data.people;
+      if (data.type)   document.querySelector('[name="tripType"]').value    = data.type;
+      document.getElementById('enquiry').scrollIntoView({behavior:'smooth'});
+    });
+
+    // ----- Enquiry form validation -----
+    const form = document.getElementById('enquiryForm');
+    function showError(name, show) {
+      const field = form.querySelector(`[name="${name}"]`);
+      const errEl = form.querySelector(`[data-error-for="${name}"]`);
+      if (!field || !errEl) return;
+      if (show) { field.classList.add('field-error'); errEl.classList.add('show'); }
+      else      { field.classList.remove('field-error'); errEl.classList.remove('show'); }
+    }
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => showError(el.name, false));
+      el.addEventListener('change', () => showError(el.name, false));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      let valid = true;
+
+      const required = ['fullName','mobile','email','destination','travelDate','travellers','tripType','budget'];
+      required.forEach(f => {
+        if (!data[f] || String(data[f]).trim() === '') { showError(f, true); valid = false; }
+      });
+
+      // Email pattern
+      if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        showError('email', true); valid = false;
+      }
+      // Mobile pattern (10 digits, allow + and spaces)
+      if (data.mobile) {
+        const digits = data.mobile.replace(/\D/g,'');
+        if (digits.length < 10) { showError('mobile', true); valid = false; }
+      }
+      // Travellers > 0
+      if (data.travellers && Number(data.travellers) < 1) { showError('travellers', true); valid = false; }
+
+      if (!valid) return;
+
+      // Dummy backend
+      console.log('Speedcab Enquiry Submission:', JSON.stringify(data, null, 2));
+
+      // Toast
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 4200);
+
+      form.reset();
+    });
+  </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"7f7b0fd8732c4326aae4b9d58d5c514a","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
